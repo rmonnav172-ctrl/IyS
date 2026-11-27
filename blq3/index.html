@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elaboración de guiones audiovisuales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8ECEE; --surface:#FFFFFF; --surface-2:#F2F5F6;
+  --ink:#11222D; --ink-soft:#4A5F6C; --line:#C9D3D8;
+  --azul:#15719F; --azul-soft:#D6E9F3;
+  --ambar:#B5720C; --ambar-soft:#F6E7CB;
+  --verde:#2E7D53; --verde-soft:#DCEEE2;
+  --film:#11222D; --film-ink:#E9EEF0; --focus:#15719F;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D161C; --surface:#14222B; --surface-2:#1B2B35;
+    --ink:#E3EAEE; --ink-soft:#9DB1BC; --line:#2C3F4B;
+    --azul:#6EC0E8; --azul-soft:#173544;
+    --ambar:#E5AC4A; --ambar-soft:#3A2D14;
+    --verde:#78C79E; --verde-soft:#173224;
+    --film:#060D11; --film-ink:#E9EEF0; --focus:#6EC0E8;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D161C; --surface:#14222B; --surface-2:#1B2B35;
+  --ink:#E3EAEE; --ink-soft:#9DB1BC; --line:#2C3F4B;
+  --azul:#6EC0E8; --azul-soft:#173544;
+  --ambar:#E5AC4A; --ambar-soft:#3A2D14;
+  --verde:#78C79E; --verde-soft:#173224;
+  --film:#060D11; --film-ink:#E9EEF0; --focus:#6EC0E8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Spectral",Georgia,serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.ui{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+a{color:var(--azul)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+
+.visor{background:var(--film);color:var(--film-ink);padding:clamp(18px,4vw,40px)}
+.visor-marco{position:relative;max-width:1100px;margin:0 auto;border:1px solid rgba(233,238,240,.28);aspect-ratio:16/8;min-height:330px;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,60px);overflow:hidden}
+.esquina{position:absolute;width:26px;height:26px;border:2px solid rgba(233,238,240,.7)}
+.esquina.tl{top:12px;left:12px;border-right:0;border-bottom:0}
+.esquina.tr{top:12px;right:12px;border-left:0;border-bottom:0}
+.esquina.bl{bottom:12px;left:12px;border-right:0;border-top:0}
+.esquina.br{bottom:12px;right:12px;border-left:0;border-top:0}
+.hud{position:absolute;left:0;right:0;display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(233,238,240,.62);padding:0 clamp(20px,5vw,60px)}
+.hud.arriba{top:26px}.hud.abajo{bottom:26px}
+.rec{display:inline-flex;align-items:center;gap:7px}
+.rec b{width:9px;height:9px;border-radius:50%;background:#E0553C;animation:late 2.4s ease-in-out infinite}
+@keyframes late{0%,70%,100%{opacity:1}85%{opacity:.25}}
+h1{font-size:clamp(1.9rem,5.6vw,3.7rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0 0 .5rem;max-width:17ch}
+.visor p{max-width:48ch;color:rgba(233,238,240,.78);margin:0 0 1.2rem;font-size:1.02rem}
+.visor-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+button{font:inherit;cursor:pointer}
+.btn{font-family:"Archivo",sans-serif;font-size:.86rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.5rem .9rem;border-radius:2px;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.btn:hover{border-color:var(--azul)}
+.btn[aria-pressed="true"],.btn.activo{background:var(--azul);border-color:var(--azul);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"],:root[data-theme="dark"] .btn.activo{color:#07151D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"],:root:not([data-theme="light"]) .btn.activo{color:#07151D}}
+.btn-visor{border-color:rgba(233,238,240,.45);background:transparent;color:var(--film-ink)}
+.btn-visor:hover{border-color:#6EC0E8}
+.btn-visor[aria-pressed="true"]{background:#6EC0E8;color:#07151D;border-color:#6EC0E8}
+
+.envoltorio{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 90px;display:grid;gap:clamp(20px,4vw,48px)}
+@media (min-width:1000px){.envoltorio{grid-template-columns:210px minmax(0,1fr);align-items:start}}
+nav.indice{position:sticky;top:0;z-index:20;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line)}
+@media (min-width:1000px){nav.indice{top:16px;border-bottom:0;padding:24px 0}}
+.indice ol{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+@media (min-width:1000px){.indice ol{flex-direction:column;overflow:visible;gap:1px}}
+.indice a{display:flex;gap:9px;align-items:baseline;font-family:"Archivo",sans-serif;font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;white-space:nowrap;padding:.4rem .55rem;border-left:2px solid transparent;border-radius:2px}
+.indice a:hover{color:var(--ink);background:var(--surface-2)}
+.indice a.activo{color:var(--azul);border-left-color:var(--azul);background:var(--surface-2)}
+.indice a span{font-variant-numeric:tabular-nums;opacity:.6}
+@media (max-width:999px){.indice a{border-left:0;border-bottom:2px solid transparent}.indice a.activo{border-bottom-color:var(--azul)}}
+
+main{min-width:0;display:grid;gap:clamp(34px,6vw,64px);padding-top:clamp(24px,5vw,56px)}
+section{scroll-margin-top:90px}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.015em;margin:0 0 .35rem;line-height:1.1}
+h2 .num{display:inline-block;font-size:.82rem;font-weight:600;color:var(--azul);letter-spacing:.08em;margin-right:.6rem;vertical-align:.3em;font-variant-numeric:tabular-nums}
+.entradilla{color:var(--ink-soft);max-width:64ch;margin:.2rem 0 1.4rem;font-size:1.02rem}
+p,li{max-width:70ch}
+h3{font-size:1.06rem;font-weight:600;margin:1.6rem 0 .4rem;letter-spacing:-.005em}
+h4{font-size:.95rem;font-weight:600;margin:0 0 .3rem}
+.sep{border:0;border-top:1px solid var(--line);margin:0}
+
+.fichas{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:1.2rem 0}
+@media (min-width:640px){.fichas.dos{grid-template-columns:1fr 1fr}.fichas.tres{grid-template-columns:repeat(3,1fr)}}
+.ficha{background:var(--surface);padding:1rem 1.1rem}
+.ficha p{margin:.25rem 0 0;font-size:.95rem;color:var(--ink-soft);max-width:none}
+.ficha .term{color:var(--azul);font-weight:600}
+
+dl.terminos{margin:1.2rem 0;display:grid;gap:0}
+dl.terminos > div{padding:.85rem 0;border-top:1px solid var(--line)}
+dl.terminos > div:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:700px){dl.terminos > div{display:grid;grid-template-columns:220px 1fr;gap:1.4rem}}
+dt{font-family:"Archivo",sans-serif;font-weight:600;font-size:.95rem}
+dd{margin:0;color:var(--ink-soft);font-size:.97rem}
+dd em{color:var(--ink);font-style:italic}
+
+.nota{border-left:3px solid var(--ambar);background:var(--ambar-soft);padding:.85rem 1rem;margin:1.3rem 0;font-size:.95rem}
+.nota strong{font-family:"Archivo",sans-serif}
+.nota p{margin:0;max-width:none}
+
+.lab{border:1px solid var(--line);background:var(--surface);margin:1.5rem 0}
+.lab-cab{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.lab-cab h3{margin:0;font-size:.9rem;font-weight:600;letter-spacing:.02em}
+.lab-cab .pista{font-family:"Archivo",sans-serif;font-size:.76rem;color:var(--ink-soft)}
+.lab-cuerpo{padding:1rem}
+.mandos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.mandos .btn{padding:.38rem .7rem;font-size:.8rem}
+
+/* proceso — timeline horizontal de etapas */
+.proceso{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:1.2rem 0;grid-template-columns:1fr}
+@media(min-width:760px){.proceso{grid-template-columns:repeat(4,1fr)}}
+.etapa{background:var(--surface);padding:.9rem 1rem;position:relative}
+.etapa .n{font-family:"Archivo",sans-serif;font-weight:800;color:var(--azul);font-size:.78rem;letter-spacing:.06em;display:block;margin-bottom:.2rem}
+.etapa h4{margin:0 0 .3rem}
+.etapa p{margin:0;font-size:.9rem;color:var(--ink-soft);max-width:none}
+
+/* guion formateado — demo interactiva */
+.pagina-guion{background:#FBFAF6;color:#1A1A1A;border:1px solid var(--line);padding:1.6rem 1.4rem;font-family:"Courier Prime",monospace;font-size:.86rem;line-height:1.55}
+:root[data-theme="dark"] .pagina-guion{background:#EDEBE3}
+.pagina-guion .elem{cursor:pointer;border-radius:2px;padding:.02rem .1rem;transition:background .15s ease}
+.pagina-guion .elem:hover,.pagina-guion .elem.activo{background:#FFE29A}
+.pagina-guion .encabezado{font-weight:700;text-decoration:underline;text-transform:uppercase}
+.pagina-guion .personaje{display:block;margin:.9rem 0 0 2.6cm;font-weight:700;text-transform:uppercase}
+.pagina-guion .dialogo{display:block;margin:0 0 .9rem 1.6cm;max-width:9cm}
+.pagina-guion .acotacion{font-style:italic}
+.pagina-guion .transicion{display:block;text-align:right;font-weight:700;text-transform:uppercase;margin:.9rem 0}
+.explicacion-elem{border-left:3px solid var(--azul);background:var(--azul-soft);padding:.8rem 1rem;margin-top:1rem;font-size:.94rem;min-height:3.2em}
+
+/* comparación columnas TV */
+.tv-comparador{display:grid;gap:1rem}
+@media(min-width:760px){.tv-comparador{grid-template-columns:1fr 1fr}}
+.tv-doc{background:#FBFAF6;color:#1A1A1A;border:1px solid var(--line);font-family:"Courier Prime",monospace;font-size:.78rem;line-height:1.5;padding:1rem}
+:root[data-theme="dark"] .tv-doc{background:#EDEBE3}
+.tv-doc h5{margin:0 0 .6rem;font-family:"Archivo",sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#5B6570}
+.tv-dos-col{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+.tv-dos-col .cab{font-weight:700;text-decoration:underline;text-transform:uppercase;font-size:.82rem}
+.tv-dos-col .video{text-transform:uppercase}
+.tv-una-col p{margin:0 0 .8rem}
+.tv-una-col .pj{font-weight:700;text-transform:uppercase}
+.tv-una-col .cam{text-transform:uppercase}
+
+.scroll-x{overflow-x:auto}
+.tabla{width:100%;border-collapse:collapse;margin:1.1rem 0;font-size:.95rem}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+.tabla th{font-family:"Archivo",sans-serif;font-size:.8rem;font-weight:600;color:var(--azul);white-space:nowrap}
+
+/* glosario buscable */
+.buscador{display:flex;gap:8px;margin:1rem 0;align-items:center}
+.buscador input{flex:1;font:inherit;font-family:"Archivo",sans-serif;font-size:.92rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink)}
+.buscador input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.glosario{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.glosario .item{background:var(--surface);padding:.7rem .9rem}
+.glosario .item b{font-family:"Archivo",sans-serif;color:var(--azul);text-transform:lowercase;font-size:.95rem}
+.glosario .item span{display:block;font-size:.92rem;color:var(--ink-soft);margin-top:.1rem}
+.glosario .vacio{padding:1rem;color:var(--ink-soft);font-size:.92rem;font-family:"Archivo",sans-serif}
+
+.videos{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.videos li{background:var(--surface);padding:.75rem .95rem;max-width:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;justify-content:space-between}
+.videos a{font-family:"Archivo",sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--azul)}
+.videos a:hover{background:var(--azul-soft)}
+.videos span{font-family:"Archivo",sans-serif;font-size:.78rem;color:var(--ink-soft)}
+
+.quiz{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.preg{background:var(--surface);padding:1rem 1.1rem}
+.preg > p{font-weight:500;margin:0 0 .7rem}
+.preg .n{font-family:"Archivo",sans-serif;color:var(--azul);font-weight:600;margin-right:.45rem}
+.ops{display:grid;gap:6px}
+.op{display:flex;gap:.6rem;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:.55rem .7rem;border-radius:2px;font-size:.95rem;line-height:1.45;font-family:"Spectral",serif}
+.op:hover:not(:disabled){border-color:var(--azul)}
+.op:disabled{cursor:default}
+.op .letra{font-family:"Archivo",sans-serif;font-weight:600;font-size:.8rem;color:var(--ink-soft);padding-top:.12rem}
+.op.bien{border-color:#2E8B57;background:rgba(46,139,87,.14)}
+.op.mal{border-color:#C1462F;background:rgba(193,70,47,.13)}
+.feedback{margin:.7rem 0 0;font-size:.92rem;color:var(--ink-soft);display:none}
+.feedback.visible{display:block}
+.marcador{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;background:var(--surface-2);border:1px solid var(--line);border-top:0;padding:.8rem 1.1rem;font-family:"Archivo",sans-serif;font-size:.92rem}
+.marcador output{font-weight:800;font-size:1.3rem;color:var(--azul);font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:1.6rem 0 0;color:var(--ink-soft);font-size:.88rem}
+footer p{max-width:70ch}
+</style>
+</head>
+<body>
+
+<header class="visor">
+  <div class="visor-marco">
+    <span class="esquina tl"></span><span class="esquina tr"></span>
+    <span class="esquina bl"></span><span class="esquina br"></span>
+    <div class="hud arriba"><span class="rec"><b></b>REC</span><span id="tc">00:00:00:00</span></div>
+    <h1>Elaboración de guiones audiovisuales</h1>
+    <p>Antes de la cámara está la página. Un guion es el conjunto de decisiones que hacen posible rodar sin improvisar cada plano: quién habla, dónde, cuándo y con qué palabras exactas.</p>
+    <div class="visor-acciones">
+      <button class="btn btn-visor" id="temaBtn">Cambiar a modo oscuro</button>
+    </div>
+    <div class="hud abajo"><span>Imagen y Sonido · 2.º Bachillerato</span><span>Bloque 3</span></div>
+  </div>
+</header>
+
+<div class="envoltorio">
+  <nav class="indice" aria-label="Índice del bloque">
+    <ol>
+      <li><a href="#proceso"><span>1</span>El proceso de escritura</a></li>
+      <li><a href="#etapas"><span>2</span>Sinopsis, argumento, tratamiento</a></li>
+      <li><a href="#formato-cine"><span>3</span>Formato del guion de cine</a></li>
+      <li><a href="#formato-tv"><span>4</span>Formato del guion de TV</a></li>
+      <li><a href="#storyboard"><span>5</span>El storyboard</a></li>
+      <li><a href="#adaptacion"><span>6</span>Adaptación y documental</a></li>
+      <li><a href="#dramatica"><span>7</span>Estructura dramática</a></li>
+      <li><a href="#glosario"><span>8</span>Glosario</a></li>
+      <li><a href="#test"><span>9</span>Autoevaluación</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- 1 -->
+    <section id="proceso">
+      <h2><span class="num">01</span>El proceso de escritura de un guion</h2>
+      <p class="entradilla">Un guion no se escribe de una sentada: se atraviesan varias etapas, cada una más precisa que la anterior, hasta llegar al documento que de verdad se usa en el rodaje.</p>
+
+      <div class="proceso">
+        <div class="etapa"><span class="n">Origen</span><h4>Idea o fuente</h4><p>Propia, por encargo, o adaptada de una novela, cuento, obra de teatro o hecho real.</p></div>
+        <div class="etapa"><span class="n">Etapa 1</span><h4>Sinopsis</h4><p>Resumen breve del argumento: de qué trata la historia, en pocos párrafos.</p></div>
+        <div class="etapa"><span class="n">Etapa 2</span><h4>Argumento</h4><p>Desarrollo de la historia completa en prosa, sin diálogos ni indicaciones técnicas.</p></div>
+        <div class="etapa"><span class="n">Etapa 3</span><h4>Guion literario</h4><p>La historia ya dividida en escenas, con diálogos y descripciones de la acción.</p></div>
+        <div class="etapa"><span class="n">Etapa 4</span><h4>Guion técnico</h4><p>El tratamiento final: incorpora planos, movimientos de cámara y sonido.</p></div>
+        <div class="etapa"><span class="n">Etapa 5</span><h4>Storyboard</h4><p>Traduce el guion técnico en viñetas dibujadas, plano a plano.</p></div>
+        <div class="etapa"><span class="n">Etapa 6</span><h4>Desglose</h4><p>Lista todo lo que exige cada secuencia: decorados, vestuario, actores, atrezo.</p></div>
+        <div class="etapa"><span class="n">Etapa 7</span><h4>Plan de producción</h4><p>Organiza los días de rodaje y los recursos necesarios para cada uno.</p></div>
+      </div>
+
+      <p>No todas las etapas son obligatorias en todos los proyectos: un cortometraje sencillo puede saltar directamente de la idea al guion literario. Pero cuanto más grande es la producción, más falta hace recorrerlas todas, porque cada una reduce el margen de error del rodaje.</p>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 2 -->
+    <section id="etapas">
+      <h2><span class="num">02</span>Sinopsis, argumento y tratamiento</h2>
+      <p class="entradilla">Tres textos con distinto grado de detalle sobre la misma historia. Ninguno de los tres tiene todavía formato de guion: son prosa corrida.</p>
+
+      <dl class="terminos">
+        <div><dt>Sinopsis</dt><dd>Resumen del argumento, en unos pocos párrafos. Debe transmitir el conflicto central y hacia dónde va la historia sin entrar en escenas concretas.</dd></div>
+        <div><dt>Argumento</dt><dd>La historia contada de principio a fin, en prosa narrativa, con los hechos en su orden, pero sin dividir aún en escenas ni incluir diálogos completos.</dd></div>
+        <div><dt>Tratamiento</dt><dd>Proposición concreta al abordar el tema: las etapas sucesivas de desarrollo del guion como obra terminada. El tratamiento final del guion técnico incorpora ya planos y sonido.</dd></div>
+      </dl>
+
+      <div class="nota"><p><strong>Cuando el punto de partida es otro medio</strong> —un cuento, una novela, una obra de teatro—, antes de escribir la sinopsis hay que analizar a fondo la obra original para traducirla, adaptarla y recrearla en lenguaje audiovisual. Ver el apartado 6.</p></div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 3 -->
+    <section id="formato-cine">
+      <h2><span class="num">03</span>Formato del guion de cine</h2>
+      <p class="entradilla">El guion literario de ficción sigue convenciones muy estrictas: no son caprichos tipográficos, permiten que cualquier profesional del equipo lea el mismo documento y entienda al instante qué es acción, qué es diálogo y qué es una indicación técnica.</p>
+
+      <div class="lab">
+        <div class="lab-cab">
+          <h3>Identifica los elementos de la página</h3>
+          <span class="pista">Toca cada parte para ver qué regla sigue</span>
+        </div>
+        <div class="lab-cuerpo">
+          <div class="pagina-guion" id="paginaGuion">
+<span class="elem encabezado" data-k="encabezado">8. INT. COCINA. CASA DE MARTA. ATARDECER</span>
+
+<span class="elem accion" data-k="accion">MARTA revuelve una olla mientras mira el móvil apoyado contra un tarro de especias. En la pantalla, un vídeo se reproduce en bucle.</span>
+
+<span class="elem acotacion" data-k="acotacion">-SE OYE EL TIMBRE DE LA PUERTA-</span>
+
+<span class="elem accion" data-k="accion">MARTA levanta la vista, sorprendida.</span>
+
+<span class="elem personaje" data-k="personaje">MARTA</span>
+<span class="elem dialogo" data-k="dialogo">¿Quién será a estas horas?</span>
+
+<span class="elem personaje" data-k="personaje">DIEGO<br><span style="text-transform:none;font-style:italic">(OFF)</span></span>
+<span class="elem dialogo" data-k="dialogo">Soy yo, ábreme.</span>
+
+<span class="elem transicion" data-k="transicion">CORTE A:</span>
+</div>
+          <div class="explicacion-elem" id="explicacionElem">Toca cualquier línea de la página para ver la regla de formato que sigue.</div>
+        </div>
+      </div>
+
+      <h3>Reglas del encabezado de escena</h3>
+      <p>El encabezado se escribe en mayúsculas y subrayado, y tiene siempre tres elementos, en un solo renglón:</p>
+      <ol>
+        <li><strong>Ubicación</strong> — interior o exterior, abreviado: INT., EXT. o INT./EXT.</li>
+        <li><strong>Set</strong> — el lugar concreto donde ocurre la escena.</li>
+        <li><strong>Momento del día</strong> — amanecer, día, atardecer, noche.</li>
+      </ol>
+
+      <h3>Convenciones tipográficas</h3>
+      <dl class="terminos">
+        <div><dt>En mayúsculas</dt><dd>Los encabezados de escena, los nombres de los personajes (en la acción y en los diálogos), las indicaciones de cámara o sonido, las acotaciones de intención en los diálogos y las instrucciones entre escenas.</dd></div>
+        <div><dt>Acotaciones de sonido</dt><dd>Fuera de los parlamentos, se escriben entre guiones y en mayúsculas: <em>-SE OYE UN TRUENO-</em>.</dd></div>
+        <div><dt>Acotaciones de intención</dt><dd>Junto al nombre del personaje, entre paréntesis y en mayúsculas, cuando hace falta precisar tono o inflexión: <em>(FURIOSO)</em>.</dd></div>
+        <div><dt>Indicaciones técnicas</dt><dd>DISOLVENCIA, CORTE A, FADE OUT, FADE IN, FUNDIDO, FLASH BACK... siempre en mayúsculas.</dd></div>
+        <div><dt>Numeración</dt><dd>Todas las escenas se numeran de forma correlativa a lo largo del guion completo.</dd></div>
+      </dl>
+
+      <div class="nota"><p><strong>Regla de oro:</strong> los guiones de cine se escriben por un solo lado de la hoja, y si una escena continúa en la página siguiente se indica «CONTINÚA» al pie y se repite el número de escena al retomarla.</p></div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 4 -->
+    <section id="formato-tv">
+      <h2><span class="num">04</span>Formato del guion de televisión</h2>
+      <p class="entradilla">La televisión añade una dificultad que el cine no tiene: suele grabarse con varias cámaras a la vez, así que el guion necesita dejar claro, en todo momento, qué se ve y qué se oye. Existen dos formatos para resolverlo.</p>
+
+      <div class="lab">
+        <div class="lab-cab">
+          <h3>Dos columnas frente a una columna</h3>
+          <span class="pista">Ambos formatos manejan el mismo contenido</span>
+        </div>
+        <div class="lab-cuerpo">
+          <div class="tv-comparador">
+            <div class="tv-doc">
+              <h5>Guion a dos columnas</h5>
+              <div class="tv-dos-col">
+                <div class="cab">Video</div><div class="cab">Audio</div>
+                <div class="video">PLANO GENERAL.<br>ESTUDIO DE NOTICIAS.</div>
+                <div>MÚSICA DE CABECERA<br><br>(doble espacio en el texto hablado)</div>
+                <div class="video">PRIMER PLANO<br>PRESENTADORA</div>
+                <div><span style="font-weight:700;text-decoration:underline">PRESENTADORA</span><br>Buenas noches y bienvenidos al informativo.</div>
+              </div>
+            </div>
+            <div class="tv-doc">
+              <h5>Guion a una columna</h5>
+              <div class="tv-una-col">
+                <p><span class="cam">PLANO GENERAL. ESTUDIO DE NOTICIAS. MÚSICA DE CABECERA.</span></p>
+                <p><span class="cam">PRIMER PLANO PRESENTADORA.</span></p>
+                <p><span class="pj">PRESENTADORA</span> (SONRIENTE)<br>Buenas noches y bienvenidos al informativo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dl class="terminos">
+        <div><dt>Columna de VIDEO</dt><dd>A la izquierda, todo en mayúsculas y a renglón seguido: encuadres, movimientos de cámara, rótulos.</dd></div>
+        <div><dt>Columna de AUDIO</dt><dd>A la derecha, a doble espacio salvo las acotaciones de música o efectos, que van a renglón seguido. Los parlamentos empiezan con el nombre del personaje en mayúsculas y subrayado.</dd></div>
+        <div><dt>Guion de una columna</dt><dd>Cada vez más usado: todo el contenido en una sola columna, con más margen a la izquierda para anotar a mano las acotaciones de cámara durante el rodaje.</dd></div>
+      </dl>
+
+      <div class="nota"><p><strong>Por qué no se numeran las escenas en TV:</strong> al grabarse en continuidad con varias cámaras, son los directores de cámaras quienes marcan el guion sobre la marcha y elaboran el <em>shooting script</em> según cuántas cámaras intervienen.</p></div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 5 -->
+    <section id="storyboard">
+      <h2><span class="num">05</span>El storyboard</h2>
+      <p class="entradilla">Es el formato de guion propio de la animación —aunque también se usa en publicidad y en cine de acción compleja—, porque al filmarse cuadro a cuadro necesita fijar de antemano cada toma con precisión visual.</p>
+
+      <div class="fichas dos">
+        <div class="ficha"><h4 class="term">De dos columnas</h4><p>A la izquierda, en recuadros, el desarrollo dibujado de la imagen; a la derecha, los parlamentos y las acotaciones de sonido, escritos en correspondencia directa con cada recuadro.</p></div>
+        <div class="ficha"><h4 class="term">De historieta</h4><p>Recuadros consecutivos, como una tira cómica. Las indicaciones de sonido se colocan al pie de cada recuadro, y las de imagen, en un apartado en la parte inferior.</p></div>
+      </div>
+
+      <p>En ambos casos la terminología es la misma que en el guion de cine de ficción o documental, y se aplica la misma regla general: se escriben por un solo lado de la hoja.</p>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 6 -->
+    <section id="adaptacion">
+      <h2><span class="num">06</span>Adaptación, documental y ficción</h2>
+      <p class="entradilla">No todos los guiones parten de una idea original ni todos cuentan una historia inventada.</p>
+
+      <h3>La adaptación</h3>
+      <p>Más de un tercio de las películas de la historia del cine son adaptaciones. Adaptar es apoyarse en otra obra —una novela, un cuento, una pieza de teatro— y traducir su narración a los recursos propios del lenguaje audiovisual: lo que en la novela se cuenta con palabras, en el guion debe traducirse en escenas, acciones e imágenes.</p>
+
+      <h3>Cine documental frente a cine de ficción</h3>
+      <p>El documental parte de hechos reales, así que su guion no siempre tiene la forma de un guion literario completo: según la precisión que exija el tema, puede resolverse con una simple <strong>lista de tomas</strong>, una <strong>guía temática</strong> o un <strong>tratamiento general</strong>. Cuando el documental es muy técnico —el documental científico, por ejemplo— o incluye dramatizaciones, se acerca al formato del cine de ficción, con secuencias tan precisas como las de un guion técnico.</p>
+
+      <div class="nota"><p><strong>Los formatos son convenciones, no dogmas:</strong> distintas productoras y géneros piden variaciones sobre estas reglas. Lo importante es que el equipo entero use el mismo criterio dentro de un mismo proyecto.</p></div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 7 -->
+    <section id="dramatica">
+      <h2><span class="num">07</span>Estructura dramática</h2>
+      <p class="entradilla">Antes de escribir una escena, toda historia dramática necesita decisiones de fondo: qué la mueve, quién la protagoniza y qué límites tiene.</p>
+
+      <h3>Establecer, definir, desarrollar</h3>
+      <div class="fichas tres">
+        <div class="ficha"><h4 class="term">Establecer</h4><p>El conflicto generador, la trama, la anécdota, el género, el tono y el estilo.</p></div>
+        <div class="ficha"><h4 class="term">Definir</h4><p>El asunto o escena clave, las características de los personajes y los límites de la historia.</p></div>
+        <div class="ficha"><h4 class="term">Desarrollar</h4><p>La trama y sus subtramas, los personajes, su trayectoria, las situaciones y las atmósferas.</p></div>
+      </div>
+
+      <h3>Las cinco unidades</h3>
+      <dl class="terminos">
+        <div><dt>Unidad de acción</dt><dd>Los acontecimientos avanzan integrados en una sola historia. Si se mantiene, las demás unidades se sostienen solas.</dd></div>
+        <div><dt>Unidad de lugar</dt><dd>El espacio donde suceden las acciones queda delimitado.</dd></div>
+        <div><dt>Unidad de tiempo</dt><dd>La historia transcurre en una época y un lapso concretos: un instante, un día, una vida.</dd></div>
+        <div><dt>Unidad de tono</dt><dd>Queda definido por los parlamentos, las acciones y las situaciones.</dd></div>
+        <div><dt>Unidad de estilo</dt><dd>La intención personal del autor impregna la obra, casi siempre ligada a las corrientes artísticas de su época.</dd></div>
+      </dl>
+
+      <h3>Los conflictos dramáticos</h3>
+      <p>Toda historia dramática nace de la naturaleza contradictoria del ser humano. Los conflictos posibles se reducen a cinco:</p>
+      <div class="fichas tres">
+        <div class="ficha"><p>El hombre contra el destino —Dios, la naturaleza, lo sobrenatural.</p></div>
+        <div class="ficha"><p>El hombre contra sí mismo y sus propias pasiones.</p></div>
+        <div class="ficha"><p>El hombre contra la sociedad.</p></div>
+        <div class="ficha"><p>Todos contra todos.</p></div>
+        <div class="ficha"><p>Un hombre contra otro hombre.</p></div>
+      </div>
+
+      <h3>Géneros dramáticos, en síntesis</h3>
+      <div class="scroll-x">
+        <table class="tabla">
+          <thead><tr><th>Género</th><th>Conflicto y tono</th></tr></thead>
+          <tbody>
+            <tr><td>Tragedia</td><td>El hombre contra el destino. Un héroe ejemplar que desafía a los dioses y es castigado. Tono trágico.</td></tr>
+            <tr><td>Farsa y sátira</td><td>Crítica de las costumbres y el poder en tono festivo, con personajes de conducta viciosa.</td></tr>
+            <tr><td>Comedia</td><td>Crítica social con humor; el héroe es profundamente vicioso. Se divide en comedia de caracteres y de situaciones.</td></tr>
+            <tr><td>Tragicomedia</td><td>Conflicto doble: destino y sociedad a la vez. El personaje se acerca y se aleja de su propósito.</td></tr>
+            <tr><td>Melodrama</td><td>El tema determina la forma: superficial cuando retrata lo establecido, grave cuando trata lo prohibido.</td></tr>
+            <tr><td>Drama moderno (pieza)</td><td>Personajes que entran en crisis por un error de conducta, toman conciencia y evolucionan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 8 -->
+    <section id="glosario">
+      <h2><span class="num">08</span>Glosario de términos del guionista</h2>
+      <p class="entradilla">Vocabulario de uso habitual en un rodaje o en una sala de guionistas. Escribe una palabra para filtrar.</p>
+
+      <div class="buscador">
+        <input type="search" id="buscarGlosario" placeholder="Buscar un término…" aria-label="Buscar en el glosario">
+      </div>
+      <div class="glosario" id="glosario"></div>
+    </section>
+
+    <hr class="sep">
+
+    <!-- 9 -->
+    <section id="test">
+      <h2><span class="num">09</span>Autoevaluación</h2>
+      <p class="entradilla">Diez preguntas sobre el bloque. Cada respuesta explica por qué, y puedes repetir el test cuantas veces quieras.</p>
+      <div class="quiz" id="quiz"></div>
+      <div class="marcador">
+        <span>Aciertos</span>
+        <output id="marcador">0 / 10</output>
+        <button class="btn" id="reiniciar">Empezar de nuevo</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Material de aula de Imagen y Sonido, 2.º de Bachillerato Artístico. Contenidos basados en los apuntes de la Escuela de Arte Miguel Marmolejo (prof. Rubén Hernández García), en la entrada del blog <em>Imagen y Sonido 2.º Bachillerato</em> (Isabel Ballesta) y en <em>El Guion</em>, de Marco Julio Linares.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var raiz = document.documentElement;
+  var temaBtn = document.getElementById('temaBtn');
+  function oscuroActivo(){
+    var t = raiz.getAttribute('data-theme');
+    if(t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function pintarBotonTema(){ temaBtn.textContent = oscuroActivo() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'; }
+  temaBtn.addEventListener('click', function(){
+    raiz.setAttribute('data-theme', oscuroActivo() ? 'light' : 'dark');
+    pintarBotonTema();
+  });
+  pintarBotonTema();
+
+  var tc = document.getElementById('tc');
+  var f = 0;
+  setInterval(function(){
+    f = (f + 1) % (25*60*60);
+    var s = Math.floor(f/25), fr = f % 25;
+    var mm = Math.floor(s/60) % 60, ss = s % 60, hh = Math.floor(s/3600);
+    function d(n){ return (n<10?'0':'') + n; }
+    tc.textContent = d(hh)+':'+d(mm)+':'+d(ss)+':'+d(fr);
+  }, 40);
+
+  /* ---------- 03 Elementos del guion de cine ---------- */
+  var explicaciones = {
+    encabezado: 'Encabezado de escena: mayúsculas y subrayado, con tres elementos en un solo renglón — ubicación (INT./EXT.), set y momento del día.',
+    accion: 'Descripción de la acción: cómo se comportan los personajes y qué ocurre en la escena. Se escribe a renglón seguido.',
+    acotacion: 'Acotación de sonido fuera de los parlamentos: se escribe entre guiones y en mayúsculas.',
+    personaje: 'Nombre del personaje: siempre en mayúsculas, encabezando su parlamento. Una acotación de intención entre paréntesis puede ir justo debajo.',
+    dialogo: 'Diálogo o parlamento: se escribe en minúsculas, inmediatamente debajo del nombre del personaje.',
+    transicion: 'Indicación técnica entre escenas — CORTE A, FUNDIDO, DISOLVENCIA— siempre en mayúsculas.'
+  };
+  var pagina = document.getElementById('paginaGuion');
+  var explicacionElem = document.getElementById('explicacionElem');
+  pagina.querySelectorAll('.elem').forEach(function(el){
+    el.addEventListener('click', function(){
+      pagina.querySelectorAll('.elem').forEach(function(o){ o.classList.remove('activo'); });
+      el.classList.add('activo');
+      explicacionElem.textContent = explicaciones[el.dataset.k] || '';
+    });
+  });
+
+  /* ---------- 08 Glosario buscable ---------- */
+  var terminos = [
+    {t:'acción', d:'Unidad básica de las obras dramáticas: movimiento significativo de un personaje. También la voz que marca el inicio de una toma en rodaje.'},
+    {t:'adaptación', d:'Transposición de una obra realizada originalmente para un medio hacia otro medio distinto.'},
+    {t:'antagonista', d:'Personaje que se opone al protagonista.'},
+    {t:'argumento', d:'Desarrollo completo de la historia en prosa, sin diálogos ni indicaciones técnicas.'},
+    {t:'atmósfera', d:'Ambiente en que se desarrolla una obra.'},
+    {t:'escaleta', d:'Progresión de situaciones y acciones de una historia, en un esquema previo al desarrollo del guion.'},
+    {t:'escena', d:'Parte de una obra dramática formada por una o varias acciones que comparten unidad de tiempo, lugar y personajes.'},
+    {t:'fade in / fade out', d:'Transición gradual de negro a una imagen, o de una imagen a negro.'},
+    {t:'flash back', d:'Intercorte de una toma, escena o secuencia del pasado dentro del presente de la narración.'},
+    {t:'guion técnico (shooting script)', d:'Tratamiento final del guion en el que abundan las indicaciones de cámara.'},
+    {t:'P.O.V. (point of view)', d:'Punto de vista de un personaje; suele corresponder a una toma subjetiva.'},
+    {t:'premisa', d:'Proposición del autor sobre una obra: la idea central de su tesis.'},
+    {t:'protagonista', d:'Personaje principal de la obra.'},
+    {t:'secuencia', d:'Conjunto de escenas con unidad de acción, y con principio y fin propios.'},
+    {t:'set', d:'Unidad de espacio en donde se lleva a cabo una escena.'},
+    {t:'sinopsis', d:'Resumen breve del argumento de una obra.'},
+    {t:'stock shots', d:'Imágenes de archivo, ya existentes, que se incorporan a una producción nueva.'},
+    {t:'storyboard', d:'Formato de guion usado sobre todo en animación, que ilustra las tomas o secuencias de la historia.'},
+    {t:'suspense / thriller', d:'Recurso o género con alto contenido de misterio y tensión emocional, cuya solución es siempre sorpresiva.'},
+    {t:'teaser', d:'Secuencia al inicio de una obra pensada para enganchar al público antes de empezar la historia.'},
+    {t:'trailer', d:'Promocional de una obra hecho a base de escenas significativas de la misma.'},
+    {t:'trama', d:'Sucesos y acontecimientos que forman la columna vertebral de una historia dramática.'},
+    {t:'transición', d:'Modo de entrelazar las partes de una obra: un paso de tiempo, de acción o de lugar a otro.'},
+    {t:'tratamiento', d:'Etapas sucesivas de desarrollo del guion como obra terminada.'},
+    {t:'verosímil', d:'Que puede ser real sin serlo: hechos que se parecen a los reales aunque sean ficticios.'},
+    {t:'voice over (VO)', d:'Voz de un actor, locutor o conductor que se escucha sin que la persona aparezca en cuadro.'}
+  ];
+  var contGlosario = document.getElementById('glosario');
+  function pintarGlosario(filtro){
+    contGlosario.innerHTML = '';
+    var f = (filtro || '').toLowerCase().trim();
+    var vistos = terminos.filter(function(x){
+      return !f || x.t.toLowerCase().indexOf(f) > -1 || x.d.toLowerCase().indexOf(f) > -1;
+    });
+    if(vistos.length === 0){
+      var vacio = document.createElement('div');
+      vacio.className = 'vacio';
+      vacio.textContent = 'Ningún término coincide con «' + filtro + '».';
+      contGlosario.appendChild(vacio);
+      return;
+    }
+    vistos.forEach(function(x){
+      var item = document.createElement('div');
+      item.className = 'item';
+      item.innerHTML = '<b>' + x.t + '</b><span></span>';
+      item.querySelector('span').textContent = x.d;
+      contGlosario.appendChild(item);
+    });
+  }
+  pintarGlosario('');
+  document.getElementById('buscarGlosario').addEventListener('input', function(e){
+    pintarGlosario(e.target.value);
+  });
+
+  /* ---------- 09 Autoevaluación ---------- */
+  var preguntas = [
+    {p:'¿Qué etapa del proceso de escritura se resuelve en prosa corrida, sin diálogos ni indicaciones técnicas, pero con la historia completa?',
+     o:['La sinopsis','El argumento','El guion técnico','El storyboard'], c:1,
+     f:'El argumento desarrolla toda la historia en prosa narrativa, ordenada, pero todavía sin dividir en escenas ni con diálogos completos.'},
+    {p:'¿Cuáles son los tres elementos obligatorios de un encabezado de escena en el guion de cine?',
+     o:['Título, autor y fecha','Ubicación, set y momento del día','Personaje, diálogo y acotación','Plano, ángulo y movimiento'], c:1,
+     f:'El encabezado siempre indica INT./EXT. (ubicación), el set concreto y el momento del día, en un solo renglón.'},
+    {p:'En un guion de cine, ¿cómo se escribe una acotación de sonido fuera de los parlamentos?',
+     o:['En minúsculas y cursiva','Entre guiones y en mayúsculas','Entre paréntesis y en minúsculas','No se escribe nunca'], c:1,
+     f:'Las acotaciones de sonido fuera de diálogo van entre guiones y en mayúsculas, por ejemplo -SE OYE UN TRUENO-.'},
+    {p:'¿Por qué en televisión no suele ser necesario numerar las escenas del guion?',
+     o:['Porque nunca se usan varias cámaras','Porque los directores de cámara marcan el guion en continuidad durante la grabación','Porque las escenas son siempre muy cortas','Porque solo existe el guion de una columna'], c:1,
+     f:'La grabación con varias cámaras en continuidad hace que sean los directores de cámaras quienes anoten el shooting script sobre la marcha.'},
+    {p:'En el guion de televisión a dos columnas, ¿qué contiene la columna izquierda?',
+     o:['El audio y los diálogos','El vídeo: encuadres, movimientos de cámara y rótulos','Solo el nombre del programa','La escaleta completa'], c:1,
+     f:'La columna VIDEO va a la izquierda y en mayúsculas; la columna AUDIO, a la derecha, con los diálogos y el sonido.'},
+    {p:'¿Qué diferencia al storyboard de historieta del storyboard de dos columnas?',
+     o:['El de historieta no lleva sonido','El de historieta usa recuadros consecutivos, como una tira cómica, con el sonido al pie','Son exactamente iguales','El de historieta no se usa en animación'], c:1,
+     f:'El storyboard de historieta encadena recuadros como una tira cómica, con las indicaciones de sonido al pie de cada uno; el de dos columnas separa imagen y sonido en columnas distintas.'},
+    {p:'Un documental muy técnico, con secuencias muy precisas, tiende a resolver su guion...',
+     o:['Con una simple lista de tomas','Acercándose al formato del cine de ficción, tan detallado como un guion técnico','Sin ningún tipo de guion','Solo con storyboard de historieta'], c:1,
+     f:'Cuando el documental exige precisión técnica, su guion se aproxima al de ficción, con secuencias tan detalladas como en un guion técnico.'},
+    {p:'Según la estructura dramática, si una obra mantiene su unidad de acción, ¿qué ocurre con las demás unidades?',
+     o:['Dejan de tener importancia','Tienden a mantenerse por sí mismas','Deben reescribirse por separado','Solo afecta a la unidad de tiempo'], c:1,
+     f:'La unidad de acción es la que sostiene a las demás: si se conserva, lugar, tiempo, tono y estilo tienden a mantenerse con ella.'},
+    {p:'¿Qué género dramático se basa en un conflicto doble —el destino y la sociedad a la vez— y en el que el personaje se acerca y se aleja de su propósito?',
+     o:['La farsa','La tragicomedia','El melodrama superficial','La comedia de situaciones'], c:1,
+     f:'La tragicomedia combina el conflicto trágico y el social; el personaje oscila entre lograr y no lograr su propósito según el destino le sea favorable o no.'},
+    {p:'¿Qué es el «shooting script»?',
+     o:['Un sinónimo de sinopsis','El guion técnico en el que abundan las indicaciones de cámara','Un tipo de storyboard sin dibujos','El primer borrador de la idea'], c:1,
+     f:'El shooting script es el guion técnico cargado de indicaciones de cámara, el que de verdad se sigue durante la grabación.'}
+  ];
+  var letras = ['A','B','C','D'];
+  var quiz = document.getElementById('quiz');
+  var marcador = document.getElementById('marcador');
+  var aciertos = 0;
+
+  function pintarMarcador(){ marcador.textContent = aciertos + ' / ' + preguntas.length; }
+  function construirQuiz(){
+    quiz.innerHTML = '';
+    aciertos = 0; pintarMarcador();
+    preguntas.forEach(function(q, i){
+      var bloque = document.createElement('div');
+      bloque.className = 'preg';
+      var enun = document.createElement('p');
+      enun.innerHTML = '<span class="n">' + (i+1) + '</span>';
+      enun.appendChild(document.createTextNode(q.p));
+      bloque.appendChild(enun);
+
+      var ops = document.createElement('div');
+      ops.className = 'ops';
+      var fb = document.createElement('p');
+      fb.className = 'feedback';
+
+      q.o.forEach(function(texto, j){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'op';
+        var l = document.createElement('span');
+        l.className = 'letra';
+        l.textContent = letras[j];
+        b.appendChild(l);
+        b.appendChild(document.createTextNode(texto));
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(ops.children, function(o){ o.disabled = true; });
+          var bien = j === q.c;
+          b.classList.add(bien ? 'bien' : 'mal');
+          if(!bien) ops.children[q.c].classList.add('bien');
+          fb.textContent = (bien ? 'Correcto. ' : 'No es esa. ') + q.f;
+          fb.classList.add('visible');
+          if(bien) aciertos++;
+          pintarMarcador();
+        });
+        ops.appendChild(b);
+      });
+      bloque.appendChild(ops);
+      bloque.appendChild(fb);
+      quiz.appendChild(bloque);
+    });
+  }
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    construirQuiz();
+    document.getElementById('test').scrollIntoView({block:'start'});
+  });
+  construirQuiz();
+
+  /* ---------- Índice activo ---------- */
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll('.indice a'));
+  var secciones = enlaces.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting){
+          enlaces.forEach(function(a){ a.classList.remove('activo'); });
+          var idx = secciones.indexOf(e.target);
+          if(idx > -1) enlaces[idx].classList.add('activo');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secciones.forEach(function(s){ if(s) obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
